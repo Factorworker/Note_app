@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检查localStorage</title>
+</head>
+<body>
+    <h1>检查localStorage中的笔记数据</h1>
+    <pre id="storage-content"></pre>
+    
+    <script>
+        // 检查localStorage中的笔记
+        const notes = localStorage.getItem('notes');
+        document.getElementById('storage-content').textContent = '笔记数据: ' + (notes || '无数据');
+        
+        // 手动添加测试笔记
+        if (!notes) {
+            const testNotes = {
+                "2026-03-01": [
+                    {
+                        content: "今天完成了项目的需求分析，感觉进展顺利。团队合作很愉快，大家都很积极。",
+                        createdAt: "2026-03-01 10:30:00"
+                    }
+                ],
+                "2026-03-02": [
+                    {
+                        content: "遇到了一些技术难题，需要花时间解决。压力有点大，但我相信能够克服。",
+                        createdAt: "2026-03-02 14:20:00"
+                    }
+                ],
+                "2026-03-03": [
+                    {
+                        content: "今天学习了新的前端框架，感觉收获很大。技术在不断进步，我需要保持学习的热情。",
+                        createdAt: "2026-03-03 09:15:00"
+                    }
+                ]
+            };
+            localStorage.setItem('notes', JSON.stringify(testNotes));
+            document.getElementById('storage-content').textContent += '\n\n已添加测试笔记';
+        }
+    </script>
+</body>
+</html>
